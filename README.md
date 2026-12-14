@@ -90,3 +90,7 @@ npm run dev
 - **`relation "tasks" does not exist`**：表没建成功，重跑建表语句，或在 Table Editor 里确认。
 - **网页能开但列表一直 500**：检查 Vercel 环境变量名是否拼对，改完必须 Redeploy。
 - **`.env` 不能提交到 GitHub**：已在 `.gitignore` 里排除；万一泄露，立刻去 Supabase 轮换 key。
+
+## 部署记录
+
+- 首次部署：Vercel 项目 task-manager，环境变量 SUPABASE_URL / SUPABASE_ANON_KEY 已配置
