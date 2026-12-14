@@ -2,6 +2,8 @@
 
 Node.js（Express）+ React（Vite）+ Supabase（PostgreSQL）全栈示例项目，部署在 Vercel。
 
+![界面预览](docs/preview.png)
+
 ## 功能
 
 - 输入框 + 优先级下拉（高 / 中 / 低）添加任务
