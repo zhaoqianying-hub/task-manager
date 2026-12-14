@@ -21,15 +21,14 @@ Node.js（Express）+ React（Vite）+ Supabase（PostgreSQL）全栈示例项�
 task-manager/
 ├── api/index.js          # 后端 API（Express，Vercel 直接作为 Serverless Function）
 ├── lib/supabase.js       # Supabase 客户端（读取环境变量）
-├── server.js             # 本地开发入口（node server.js）
-├── client/               # 前端 React + Vite
-│   ├── index.html
-│   ├── vite.config.js    # 开发时 /api 代理到 localhost:3001
-│   └── src/
-│       ├── App.jsx       # 全部界面与交互逻辑
-│       ├── main.jsx
-│       └── styles.css
-├── supabase/schema.sql   # 建表 + RLS 策略（一键执行）
+├── server.js             # 本地后端入口（node server.js，端口 3001）
+├── index.html            # 前端入口
+├── vite.config.mjs       # 开发时 /api 代理到 localhost:3001
+├── src/
+│   ├── App.jsx           # 全部界面与交互逻辑
+│   ├── main.jsx
+│   └── styles.css
+├── supabase/schema.sql   # 建表 + RLS 策略 + anon 授权（一键执行）
 ├── vercel.json           # Vercel 构建与路由配置
 ├── .env.example          # 环境变量模板
 └── .gitignore
@@ -50,16 +49,15 @@ task-manager/
 
 ```bash
 # 1. 安装依赖
-npm run install:all
+npm install
 
 # 2. 配置环境变量
 cp .env.example .env    # 然后填入自己的 SUPABASE_URL / SUPABASE_ANON_KEY
 
 # 3. 初始化数据库：把 supabase/schema.sql 全文粘到 Supabase SQL Editor 执行
 
-# 4. 同时启动前后端
+# 4. 同时启动前端（5173）与后端（3001）
 npm run dev
-# 前端 http://localhost:5173 ，后端 http://localhost:3001
 ```
 
 ## 数据库表结构
