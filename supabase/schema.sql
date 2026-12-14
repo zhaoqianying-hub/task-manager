@@ -31,6 +31,12 @@ create policy "Allow anon insert" on public.tasks for insert with check (true);
 create policy "Allow anon update" on public.tasks for update using (true) with check (true);
 create policy "Allow anon delete" on public.tasks for delete using (true);
 
--- 5. 自检：应返回表名 tasks
+-- 5. 给 anon / authenticated 角色授予表权限
+-- 新版 Supabase 项目不会自动给 anon 授予新表权限，漏了这段会报 permission denied for table tasks
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.tasks to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
+-- 6. 自检：应返回表名 tasks
 select table_name from information_schema.tables
 where table_schema = 'public' and table_name = 'tasks';
